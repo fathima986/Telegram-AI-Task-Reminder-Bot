@@ -1,0 +1,117 @@
+{
+  "name": "Daily Task Reminder",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -624,
+        -80
+      ],
+      "id": "6192a557-9987-4065-a8b0-d97a8865525f",
+      "name": "Telegram Trigger",
+      "webhookId": "b06a0494-a261-4803-9fb3-e8405002732c",
+      "credentials": {
+        "telegramApi": {
+          "id": "mTrVlne1qS0K5SXq",
+          "name": "Telegram account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "483650f2-20a1-4d5b-8230-6e687c9e7717",
+              "name": "message.text",
+              "value": "={{ $json.message.text }}",
+              "type": "string"
+            },
+            {
+              "id": "8e7ea875-709d-42b4-ba8f-9dc16180985f",
+              "name": "message.chat.id",
+              "value": "={{ $json.message.chat.id }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -304,
+        -80
+      ],
+      "id": "b5b2c4fd-604d-433b-a508-1dec5ef1be4e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "={{ '✅ Your task has been received! Task: ' + $json.task }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -64,
+        -80
+      ],
+      "id": "4fcf83dc-2d52-46aa-ac13-a02cc7b44927",
+      "name": "Send a text message",
+      "webhookId": "148e8933-b193-455e-b114-0439f7cfc9f4",
+      "credentials": {
+        "telegramApi": {
+          "id": "mTrVlne1qS0K5SXq",
+          "name": "Telegram account 4"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a358c4ac-4abe-4dfd-b216-e94c7f1c0d9d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b27bb9f893723307d207a3d7ba5291809e307e6a6bca32181e2df9c6c2cbc775"
+  },
+  "nodeGroups": [],
+  "id": "nEAnMvLziiAwHg9j",
+  "tags": []
+}
